@@ -76,3 +76,41 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* ───────── Page d'accueil (look sportif) ───────── */
+.landing-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--brand);
+}
+.landing-lanes {
+  /* couloirs de piste d'athlétisme, en perspective légère */
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0 118px,
+    rgb(255 255 255 / 0.06) 118px 120px
+  );
+  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+}
+.landing-finish {
+  /* drapeau à damier de ligne d'arrivée */
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #0b0b0d 25%, transparent 25%, transparent 75%, #0b0b0d 75%),
+    linear-gradient(45deg, #0b0b0d 25%, transparent 25%, transparent 75%, #0b0b0d 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  mask-image: linear-gradient(to left, black, transparent);
+}
+.landing-marquee {
+  animation: landing-marquee 28s linear infinite;
+}
+@keyframes landing-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee {
+    animation: none;
+  }
+}

@@ -1,67 +1,239 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Palette, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { CoverPreview } from "@/components/dossier/cover-preview";
+import { Climber, Cyclist, Runner, Swimmer } from "@/components/landing/pictograms";
+import { WIZARD_STEPS } from "@/components/wizard/steps-config";
+import { PERSONALITIES, PERSONALITY_IDS } from "@/lib/personalities";
 
-const FEATURES = [
-  { icon: Clock, title: "Moins de 10 minutes", desc: "Un parcours guidé en 5 étapes, sans page blanche." },
-  { icon: Sparkles, title: "Rédigé par l'IA", desc: "Bio, pitch et arguments écrits à partir de tes fichiers." },
-  { icon: Palette, title: "5 styles", desc: "Couleurs, typos et ton adaptés à ta personnalité." },
+const SPORTS = ["Trail", "Cyclisme", "Escalade", "Natation", "Golf", "Triathlon", "Surf", "Ski", "Athlétisme", "Tennis", "Boxe", "Voile"];
+
+const STATS = [
+  { value: "10", unit: "min", label: "pour un dossier complet" },
+  { value: "5", unit: "styles", label: "adaptés à ta personnalité" },
+  { value: "2", unit: "formats", label: "PDF + deck de slides" },
+  { value: "0", unit: "page blanche", label: "l'IA rédige pour toi" },
 ];
+
+const SAMPLES: Record<string, { name: string; sport: string; discipline?: string }> = {
+  dynamique: { name: "Léa Martin", sport: "Trail", discipline: "Ultra" },
+  elegant: { name: "Hugo Laurent", sport: "Golf" },
+  authentique: { name: "Inès Robert", sport: "Escalade" },
+  competiteur: { name: "Noah Petit", sport: "Cyclisme" },
+  minimaliste: { name: "Jade Moreau", sport: "Natation" },
+};
+
+/** Titre en police condensée, façon affiche de compétition */
+const display = { fontFamily: "var(--font-bebas)" } as const;
+
+function Cta({ href, children, variant = "brand" }: { href: string; children: React.ReactNode; variant?: "brand" | "ghost" }) {
+  return (
+    <Link
+      href={href}
+      className={
+        variant === "brand"
+          ? "group bg-brand text-brand-foreground inline-flex h-14 -skew-x-12 items-center justify-center px-8 text-lg tracking-wider uppercase shadow-[6px_6px_0_0_rgba(255,255,255,0.15)] transition hover:-translate-y-0.5 hover:brightness-110"
+          : "inline-flex h-14 -skew-x-12 items-center justify-center border-2 border-white/25 px-8 text-lg tracking-wider text-white uppercase transition hover:border-white"
+      }
+      style={display}
+    >
+      <span className="flex skew-x-12 items-center gap-2">{children}</span>
+    </Link>
+  );
+}
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh">
-      <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <div className="landing min-h-dvh overflow-x-clip bg-[#0b0b0d] text-white">
+      {/* ───────── Header ───────── */}
+      <header className="relative z-20 mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Logo />
-        <Button asChild variant="ghost">
-          <Link href="/login">Se connecter</Link>
-        </Button>
+        <Link href="/login" className="text-sm font-medium text-white/70 transition hover:text-white">
+          Se connecter
+        </Link>
       </header>
 
-      <main className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-20 lg:grid-cols-2 lg:pt-20">
-        <div>
-          <span className="bg-brand/10 text-brand inline-flex rounded-full px-3 py-1 text-xs font-semibold">
-            Pour les athlètes, par des passionnés
-          </span>
-          <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-6xl">
-            Le dossier de sponsoring qui te ressemble.
-          </h1>
-          <p className="text-muted-foreground mt-5 max-w-lg text-lg">
-            Upload tes photos et ton palmarès, choisis ton style, fixe tes tarifs. Tu repars avec un PDF et un deck
-            prêts à envoyer aux marques.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="brand" size="lg">
-              <Link href="/dossiers/new">
-                Créer mon dossier <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/dashboard">Mes dossiers</Link>
-            </Button>
-          </div>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-3">
-            {FEATURES.map((f) => (
-              <li key={f.title}>
-                <f.icon className="text-brand size-5" />
-                <p className="mt-2 text-sm font-semibold">{f.title}</p>
-                <p className="text-muted-foreground mt-1 text-sm">{f.desc}</p>
-              </li>
-            ))}
-          </ul>
+      {/* ───────── Hero ───────── */}
+      <section className="relative overflow-hidden">
+        {/* Couloirs de piste en fond */}
+        <div aria-hidden className="landing-lanes pointer-events-none absolute inset-0 opacity-60" />
+        {/* Grand pictogramme coureur en arrière-plan */}
+        <Runner className="text-brand/10 pointer-events-none absolute -right-32 -bottom-40 hidden w-[640px] lg:block" />
+        {/* Bandes de vitesse */}
+        <div aria-hidden className="pointer-events-none absolute top-10 -left-24 hidden -skew-x-[25deg] flex-col gap-3 opacity-80 sm:flex">
+          <span className="bg-brand h-2 w-64" />
+          <span className="bg-brand/60 ml-10 h-2 w-40" />
+          <span className="bg-brand/30 ml-20 h-2 w-24" />
         </div>
 
-        <div className="relative">
-          <div className="grid grid-cols-2 gap-4">
-            <CoverPreview personality="dynamique" name="Léa Martin" sport="Trail" discipline="Ultra" compact className="rotate-[-2deg]" />
-            <CoverPreview personality="elegant" name="Hugo Laurent" sport="Golf" compact className="mt-10 rotate-[2deg]" />
-            <CoverPreview personality="authentique" name="Inès Robert" sport="Escalade" compact className="-mt-6 rotate-[1deg]" />
-            <CoverPreview personality="competiteur" name="Noah Petit" sport="Cyclisme" compact className="mt-4 rotate-[-1deg]" />
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-4 pt-12 pb-24 lg:grid-cols-[1.15fr_1fr] lg:pt-20 lg:pb-32">
+          <div>
+            <span className="border-brand text-brand inline-flex items-center gap-2 border-l-4 bg-white/5 px-3 py-1.5 text-xs font-bold tracking-[0.2em] uppercase">
+              <span className="bg-brand size-2 animate-pulse rounded-full" /> Pour les athlètes qui visent plus haut
+            </span>
+            <h1 className="mt-6 text-[clamp(3.5rem,10vw,7.5rem)] leading-[0.88] tracking-wide uppercase" style={display}>
+              Ta perf mérite
+              <br />
+              <span className="landing-outline">des sponsors.</span>
+            </h1>
+            <p className="mt-6 max-w-lg text-lg text-white/70">
+              Photos, palmarès, tarifs : tu fournis le carburant, l&apos;IA construit un dossier de sponsoring pro. Tu
+              repars avec un PDF et un deck prêts à envoyer aux marques.
+            </p>
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <Cta href="/dossiers/new">
+                Créer mon dossier <ArrowRight className="size-5 transition group-hover:translate-x-1" />
+              </Cta>
+              <Cta href="/dashboard" variant="ghost">
+                Mes dossiers
+              </Cta>
+            </div>
+          </div>
+
+          {/* Carte athlète façon dossard / carte de collection */}
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="bg-brand absolute -inset-3 -rotate-3 rounded-sm" aria-hidden />
+            <div className="relative rotate-1 border-4 border-white bg-[#0b0b0d] shadow-2xl">
+              <CoverPreview personality="dynamique" name="Léa Martin" sport="Trail" discipline="Ultra" />
+              <div className="flex items-center justify-between border-t-4 border-white bg-white px-4 py-2 text-[#0b0b0d]">
+                <span className="text-2xl tracking-wide uppercase" style={display}>
+                  Dossard N°&nbsp;042
+                </span>
+                <span className="text-xs font-bold tracking-widest uppercase">Prête pour le départ</span>
+              </div>
+            </div>
+            <div className="absolute -top-6 -left-4 hidden -rotate-6 sm:flex flex-col items-center bg-white px-4 py-2 text-[#0b0b0d] shadow-xl">
+              <span className="text-4xl leading-none" style={display}>
+                09:42
+              </span>
+              <span className="text-[10px] font-bold tracking-widest uppercase">min · dossier prêt</span>
+            </div>
           </div>
         </div>
-      </main>
+      </section>
+
+      {/* ───────── Bandeau défilant des sports ───────── */}
+      <div className="bg-brand relative z-10 -mt-6 -rotate-2 overflow-hidden py-3 text-[#0b0b0d]">
+        <div className="landing-marquee flex w-max gap-8 text-3xl tracking-wider uppercase" style={display}>
+          {[...SPORTS, ...SPORTS].map((s, i) => (
+            <span key={i} className="flex items-center gap-8">
+              {s} <span aria-hidden>✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ───────── Tableau d'affichage ───────── */}
+      <section className="mx-auto max-w-6xl px-4 pt-24 pb-20">
+        <ul className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
+          {STATS.map((s) => (
+            <li key={s.label} className="bg-[#0b0b0d] p-6 sm:p-8">
+              <p className="flex items-baseline gap-2">
+                <span className="text-brand text-7xl leading-none tabular-nums" style={display}>
+                  {s.value}
+                </span>
+                <span className="text-2xl uppercase" style={display}>
+                  {s.unit}
+                </span>
+              </p>
+              <p className="mt-2 text-sm text-white/60">{s.label}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ───────── Le parcours (5 étapes) ───────── */}
+      <section className="mx-auto max-w-6xl px-4 pb-24">
+        <SectionTitle kicker="Le parcours" title="5 étapes, une ligne d'arrivée." />
+        <ol className="mt-12 grid gap-4 md:grid-cols-5">
+          {WIZARD_STEPS.map((step, i) => (
+            <li
+              key={step.id}
+              className="group hover:border-brand relative overflow-hidden border border-white/10 bg-white/[0.03] p-5 transition"
+            >
+              <span
+                className="group-hover:text-brand/40 absolute -top-3 -right-1 text-8xl leading-none text-white/5 transition"
+                style={display}
+                aria-hidden
+              >
+                0{i + 1}
+              </span>
+              <step.icon className="text-brand relative size-6" />
+              <p className="relative mt-6 text-2xl tracking-wide uppercase" style={display}>
+                {step.label}
+              </p>
+              <p className="relative mt-1 text-sm text-white/60">{step.title}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ───────── Les styles ───────── */}
+      <section className="relative overflow-hidden border-y border-white/10 bg-white/[0.02] py-24">
+        <Cyclist className="pointer-events-none absolute top-10 -left-16 hidden w-80 text-white/[0.04] lg:block" />
+        <div className="relative mx-auto max-w-6xl px-4">
+          <SectionTitle kicker="5 styles" title="Un dossier à ton image." />
+          <p className="mt-4 max-w-xl text-white/60">
+            Couleurs, typographies et ton de rédaction s&apos;adaptent à ta personnalité. Choisis le tien en 1 clic.
+          </p>
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5 lg:gap-6">
+            {PERSONALITY_IDS.map((id, i) => {
+              const s = SAMPLES[id];
+              return (
+                <figure key={id} className={i % 2 ? "lg:mt-10" : ""}>
+                  <CoverPreview personality={id} name={s.name} sport={s.sport} discipline={s.discipline} compact />
+                  <figcaption className="mt-3 text-lg tracking-wide uppercase sm:text-xl" style={display}>
+                    <span className="text-brand">{PERSONALITIES[id].emoji}</span> {PERSONALITIES[id].label}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Appel final ───────── */}
+      <section className="relative overflow-hidden py-28">
+        <div aria-hidden className="landing-finish absolute inset-y-0 right-0 w-12 opacity-90 sm:w-40" />
+        <div className="pointer-events-none absolute right-28 bottom-6 hidden gap-6 text-white/10 sm:right-48 md:flex">
+          <Swimmer className="w-28" />
+          <Climber className="w-24" />
+          <Runner className="w-28" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-4">
+          <h2 className="text-[clamp(3rem,8vw,6rem)] leading-[0.9] uppercase" style={display}>
+            Prêt pour
+            <br />
+            <span className="text-brand">le départ ?</span>
+          </h2>
+          <p className="mt-5 max-w-md text-white/70">Lance ton dossier maintenant. Tu peux t&apos;arrêter et reprendre à tout moment.</p>
+          <div className="mt-9">
+            <Cta href="/dossiers/new">
+              C&apos;est parti <ArrowUpRight className="size-5" />
+            </Cta>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-white/50 sm:flex-row">
+          <Logo />
+          <p>Le dossier de sponsoring des athlètes, propulsé par l&apos;IA.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
+  return (
+    <div>
+      <p className="text-brand flex items-center gap-3 text-xs font-bold tracking-[0.25em] uppercase">
+        <span className="bg-brand h-0.5 w-8" /> {kicker}
+      </p>
+      <h2 className="mt-3 text-5xl leading-none uppercase sm:text-6xl" style={display}>
+        {title}
+      </h2>
     </div>
   );
 }
