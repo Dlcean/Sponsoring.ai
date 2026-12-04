@@ -12,7 +12,7 @@ export const WIZARD_STEPS = [
     id: "fichiers",
     label: "Fichiers",
     title: "Tes photos et documents",
-    subtitle: "Glisse tout ce que tu as : l'IA trie et en extrait le meilleur.",
+    subtitle: "Glisse tout ce que tu as : on trie et on garde le meilleur.",
     icon: CloudUpload,
   },
   {
@@ -26,7 +26,7 @@ export const WIZARD_STEPS = [
     id: "generation",
     label: "Génération",
     title: "Génère ton dossier",
-    subtitle: "L'IA rédige tous les textes dans le ton de ton style. Tu pourras tout retoucher.",
+    subtitle: "On rédige les textes dans le ton de ton style. Tu relis et tu ajustes chaque mot.",
     icon: Sparkles,
   },
   {

@@ -37,7 +37,7 @@ export function PackagesStep() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {(["EUR", "CHF", "USD", "CAD"] as const).map((c) => (
+              {(["CHF", "EUR", "USD", "CAD"] as const).map((c) => (
                 <SelectItem key={c} value={c}>
                   {c}
                 </SelectItem>

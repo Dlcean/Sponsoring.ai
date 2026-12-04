@@ -133,7 +133,7 @@ export function emptyDossierData(): DossierData {
     coverPhotoId: null,
     notes: "",
     packages: defaultPackages("semi-pro"),
-    currency: "EUR",
+    currency: "CHF",
   };
 }
 

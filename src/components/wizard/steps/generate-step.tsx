@@ -16,7 +16,7 @@ export const DOSSIER_SECTIONS = [
   { title: "Palmarès & résultats", desc: "Tes meilleures performances mises en valeur" },
   { title: "Audience & visibilité", desc: "Réseaux, engagement, communauté" },
   { title: "Offres de sponsoring", desc: "Tableau clair des packages" },
-  { title: "Pourquoi me sponsoriser", desc: "Arguments personnalisés pour la marque" },
+  { title: "Pourquoi me sponsoriser", desc: "Arguments personnalisés pour chaque partenaire" },
   { title: "Contact", desc: "Coordonnées et appel à l'action" },
 ];
 
