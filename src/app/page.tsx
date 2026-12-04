@@ -48,9 +48,14 @@ export default function HomePage() {
       {/* ───────── Header ───────── */}
       <header className="relative z-20 mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Logo />
-        <Link href="/login" className="text-sm font-medium text-white/70 transition hover:text-white">
-          Se connecter
-        </Link>
+        <nav className="flex items-center gap-5 text-sm font-medium text-white/70">
+          <Link href="/ressources" className="transition hover:text-white">
+            Ressources
+          </Link>
+          <Link href="/login" className="transition hover:text-white">
+            Se connecter
+          </Link>
+        </nav>
       </header>
 
       {/* ───────── Hero ───────── */}
