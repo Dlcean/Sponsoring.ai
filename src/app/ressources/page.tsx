@@ -297,7 +297,7 @@ export default function RessourcesPage() {
                   <span className="line-through decoration-neutral-300">{bad}</span>
                 </p>
                 <p className="flex gap-2.5 border-t border-neutral-100 p-4 font-medium sm:border-t-0 sm:border-l">
-                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                  <Check className="text-brand mt-0.5 size-4 shrink-0" />
                   {good}
                 </p>
               </div>
