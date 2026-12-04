@@ -4,37 +4,30 @@ import { Logo } from "@/components/logo";
 import { CoverPreview } from "@/components/dossier/cover-preview";
 import { Climber, Cyclist, Runner, Swimmer } from "@/components/landing/pictograms";
 import { WIZARD_STEPS } from "@/components/wizard/steps-config";
-import { PERSONALITIES, PERSONALITY_IDS } from "@/lib/personalities";
+import { PERSONALITIES } from "@/lib/personalities";
+import { LANDING_EXAMPLES, unsplash } from "@/lib/landing-examples";
 
 const SPORTS = ["Ski alpin", "Trail", "Hockey", "Cyclisme", "Escalade", "Lutte suisse", "VTT", "Course d'orientation", "Aviron", "Natation", "Tennis", "Voile"];
 
 const STATS = [
-  { value: "10", unit: "min", label: "pour un dossier complet" },
-  { value: "5", unit: "styles", label: "adaptés à ta personnalité" },
-  { value: "2", unit: "formats", label: "PDF + deck de slides" },
-  { value: "0", unit: "page blanche", label: "on t'aide à trouver les mots" },
+  { value: "10", unit: "min", label: "pour passer de tes notes en vrac à un dossier complet" },
+  { value: "5", unit: "styles", label: "pour un dossier qui te ressemble, pas un modèle de plus" },
+  { value: "2", unit: "formats", label: "un PDF à envoyer, un deck à présenter en rendez-vous" },
+  { value: "4", unit: "offres", label: "chiffrées en CHF, prêtes à être discutées" },
 ];
 
 const AUDIENCES = [
   {
     title: "L'entreprise de ta région",
-    desc: "Le garage, la fiduciaire, la boulangerie ou l'agence immobilière de ta commune : ils te connaissent déjà un peu.",
-    points: ["Un soutien de proximité, souvent le premier", "Des contreparties concrètes : logo, événements, rencontres", "Un dossier clair qu'on peut lire en 5 minutes"],
+    desc: "Le garage, la fiduciaire, la menuiserie ou l'agence immobilière de ta commune. Ils te croisent déjà, ils ont envie de soutenir quelqu'un du coin : il leur manque juste une proposition claire.",
+    points: ["Souvent le premier « oui » d'une carrière", "Des contreparties qu'un patron comprend tout de suite : logo, soirée, rencontres", "Un dossier qui se lit en 5 minutes, entre deux rendez-vous"],
   },
   {
     title: "Les marques",
-    desc: "Équipementiers, distributeurs, marques de nutrition : ils cherchent des athlètes qui portent leurs valeurs.",
-    points: ["Ton audience et ton image en avant", "Des offres chiffrées en CHF, faciles à comparer", "Un ton qui te ressemble, pas un discours générique"],
+    desc: "Équipementiers, distributeurs, marques de nutrition. Ils reçoivent des dizaines de demandes : ils retiennent celles qui leur montrent ce qu'ils y gagnent.",
+    points: ["Ton audience et ton engagement, chiffres à l'appui", "Des packages en CHF faciles à comparer et à valider", "Une histoire qui donne envie de la raconter avec toi"],
   },
 ];
-
-const SAMPLES: Record<string, { name: string; sport: string; discipline?: string }> = {
-  dynamique: { name: "Arnaud Perraudin", sport: "Trail", discipline: "Ultra" },
-  elegant: { name: "Marie Madeleine", sport: "Golf" },
-  authentique: { name: "Sophie Piasenta", sport: "Escalade" },
-  competiteur: { name: "Mathias Hummler", sport: "Ski alpin", discipline: "Géant" },
-  minimaliste: { name: "Luca Bernasconi", sport: "Aviron" },
-};
 
 /** Titre en police condensée, façon affiche de compétition */
 const display = { fontFamily: "var(--font-bebas)" } as const;
@@ -58,6 +51,7 @@ function Cta({ href, children, variant = "brand" }: { href: string; children: Re
 }
 
 export default function HomePage() {
+  const hero = LANDING_EXAMPLES[0];
   return (
     <div className="landing min-h-dvh overflow-x-clip bg-white text-[#0b0b0d]">
       {/* ───────── Header ───────── */}
@@ -97,8 +91,9 @@ export default function HomePage() {
               <span className="text-brand">des partenaires.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-[#0b0b0d]/70">
-              Raconte ton parcours, montre tes résultats, fixe tes tarifs. On t&apos;aide à en faire un dossier soigné,
-              à présenter aussi bien à l&apos;entreprise de ta région qu&apos;à une grande marque.
+              Un sponsor ne finance pas seulement des résultats : il finance une histoire. Raconte la tienne dans un
+              dossier pro, avec des offres en CHF, prêt à poser sur le bureau d&apos;une PME de ta région comme
+              d&apos;une grande marque.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Cta href="/dossiers/new">
@@ -114,12 +109,19 @@ export default function HomePage() {
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="bg-brand absolute -inset-3 -rotate-3 rounded-sm" aria-hidden />
             <div className="relative rotate-1 border-4 border-[#0b0b0d] bg-[#0b0b0d] shadow-2xl">
-              <CoverPreview personality="competiteur" name="Mathias Hummler" sport="Ski alpin" discipline="Géant" />
+              <CoverPreview
+                personality={hero.personality}
+                name={hero.name}
+                sport={hero.sport}
+                discipline={hero.discipline}
+                hook={hero.hook}
+                photoUrl={unsplash(hero.photo, 1400)}
+              />
               <div className="flex items-center justify-between border-t-4 border-[#0b0b0d] bg-white px-4 py-2 text-[#0b0b0d]">
                 <span className="text-2xl tracking-wide uppercase" style={display}>
                   Dossard N°&nbsp;042
                 </span>
-                <span className="text-xs font-bold tracking-widest uppercase">Lausanne · Saison 2027</span>
+                <span className="text-xs font-bold tracking-widest uppercase">{hero.city} · Saison 2027</span>
               </div>
             </div>
             <div className="absolute -top-6 -left-4 hidden -rotate-6 sm:flex flex-col items-center bg-[#0b0b0d] px-4 py-2 text-white shadow-xl">
@@ -211,27 +213,63 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────── Les styles ───────── */}
+      {/* ───────── Exemples de dossiers ───────── */}
       <section className="relative overflow-hidden border-y border-[#0b0b0d]/10 bg-[#f6f5f3] py-24">
         <Cyclist className="pointer-events-none absolute top-10 -left-16 hidden w-80 text-[#0b0b0d]/[0.04] lg:block" />
         <div className="relative mx-auto max-w-6xl px-4">
-          <SectionTitle kicker="5 styles" title="Un dossier à ton image." />
+          <SectionTitle kicker="Exemples de dossiers" title="Un dossier à ton image." />
           <p className="mt-4 max-w-xl text-[#0b0b0d]/60">
-            Couleurs, typographies et ton de rédaction s&apos;adaptent à ta personnalité. Choisis le tien en 1 clic.
+            Cinq athlètes, cinq styles. Couleurs, typographies et ton de rédaction s&apos;adaptent à ta personnalité,
+            pour que ton dossier sonne comme toi.
           </p>
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5 lg:gap-6">
-            {PERSONALITY_IDS.map((id, i) => {
-              const s = SAMPLES[id];
-              return (
-                <figure key={id} className={i % 2 ? "lg:mt-10" : ""}>
-                  <CoverPreview personality={id} name={s.name} sport={s.sport} discipline={s.discipline} compact />
-                  <figcaption className="mt-3 text-lg tracking-wide uppercase sm:text-xl" style={display}>
-                    <span className="text-brand">{PERSONALITIES[id].emoji}</span> {PERSONALITIES[id].label}
-                  </figcaption>
-                </figure>
-              );
-            })}
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {LANDING_EXAMPLES.map((ex) => (
+              <article key={ex.name} className="group flex flex-col overflow-hidden bg-white shadow-sm ring-1 ring-[#0b0b0d]/10 transition hover:-translate-y-1 hover:shadow-xl">
+                <CoverPreview
+                  personality={ex.personality}
+                  name={ex.name}
+                  sport={ex.sport}
+                  discipline={ex.discipline}
+                  hook={ex.hook}
+                  photoUrl={unsplash(ex.photo, 800)}
+                  compact
+                  className="rounded-none shadow-none"
+                />
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-brand text-xs font-bold tracking-[0.2em] uppercase">
+                    {ex.sport} · {ex.city} · {ex.age} ans
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#0b0b0d]/75">{ex.bio}</p>
+                  <p className="mt-4 border-t border-[#0b0b0d]/10 pt-4 text-sm">
+                    <span className="font-semibold">Contreparties : </span>
+                    <span className="text-[#0b0b0d]/75">{ex.offer}</span>
+                  </p>
+                  <p className="mt-auto pt-5 text-lg tracking-wide uppercase" style={display}>
+                    <span className="text-brand">{PERSONALITIES[ex.personality].emoji}</span>{" "}
+                    {PERSONALITIES[ex.personality].label}
+                  </p>
+                </div>
+              </article>
+            ))}
+            <Link
+              href="/dossiers/new"
+              className="group bg-brand flex min-h-72 flex-col justify-between p-7 text-white transition hover:brightness-110"
+            >
+              <span className="landing-cross text-3xl" aria-hidden />
+              <span>
+                <span className="block text-5xl leading-none uppercase" style={display}>
+                  Et toi ?
+                </span>
+                <span className="mt-3 block text-white/85">
+                  Le prochain dossier, c&apos;est le tien. 10 minutes suffisent pour le lancer.
+                </span>
+                <span className="mt-6 inline-flex items-center gap-2 text-lg tracking-wider uppercase" style={display}>
+                  Créer mon dossier <ArrowRight className="size-5 transition group-hover:translate-x-1" />
+                </span>
+              </span>
+            </Link>
           </div>
+          <p className="mt-6 text-xs text-[#0b0b0d]/45">Athlètes fictifs, présentés à titre d&apos;exemple.</p>
         </div>
       </section>
 
@@ -245,11 +283,11 @@ export default function HomePage() {
         </div>
         <div className="relative mx-auto max-w-6xl px-4">
           <h2 className="text-[clamp(3rem,8vw,6rem)] leading-[0.9] uppercase" style={display}>
-            Prêt pour
+            Ta saison commence.
             <br />
-            <span className="landing-outline-white">le départ ?</span>
+            <span className="landing-outline-white">Ton partenaire t&apos;attend.</span>
           </h2>
-          <p className="mt-5 max-w-md text-white/85">Lance ton dossier maintenant. Tu peux t&apos;arrêter et reprendre à tout moment.</p>
+          <p className="mt-5 max-w-md text-white/85">Les budgets de sponsoring se décident souvent des mois avant la saison. Lance ton dossier maintenant : tu peux t&apos;arrêter et reprendre quand tu veux, rien n&apos;est perdu.</p>
           <div className="mt-9">
             <Cta href="/dossiers/new" variant="white">
               C&apos;est parti <ArrowUpRight className="size-5" />
@@ -261,7 +299,17 @@ export default function HomePage() {
       <footer className="border-t border-[#0b0b0d]/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-[#0b0b0d]/50 sm:flex-row">
           <Logo />
-          <p>Le dossier de sponsoring des athlètes suisses.</p>
+          <div className="text-center sm:text-right">
+            <p>Le dossier de sponsoring des athlètes suisses.</p>
+            <p className="mt-1 text-xs">
+              Photos :{" "}
+              {LANDING_EXAMPLES.map((ex) => ex.credit).join(", ")} sur{" "}
+              <a href="https://unsplash.com" className="underline" target="_blank" rel="noreferrer">
+                Unsplash
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </footer>
     </div>
