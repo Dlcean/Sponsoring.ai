@@ -9,7 +9,7 @@
  */
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.99 0.002 90);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.18 0.01 270);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.18 0.01 270);
@@ -26,9 +26,9 @@
   --destructive: oklch(0.58 0.22 27);
   --border: oklch(0.91 0.005 270);
   --input: oklch(0.89 0.006 270);
-  --ring: oklch(0.62 0.17 40);
-  /* Accent de marque de l'app : orange chaud "podium" */
-  --brand: oklch(0.65 0.19 42);
+  --ring: oklch(0.58 0.22 27);
+  /* Accent de marque de l'app : rouge suisse (#DA291C) */
+  --brand: oklch(0.58 0.22 27);
   --brand-foreground: oklch(0.99 0 0);
   --success: oklch(0.62 0.15 155);
 }
@@ -87,7 +87,7 @@
   background-image: repeating-linear-gradient(
     100deg,
     transparent 0 118px,
-    rgb(255 255 255 / 0.06) 118px 120px
+    rgb(11 11 13 / 0.05) 118px 120px
   );
   mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
 }
@@ -113,4 +113,16 @@
   .landing-marquee {
     animation: none;
   }
+}
+.landing-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 2px #fff;
+}
+/* petite croix suisse, en couleur courante */
+.landing-cross {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
 }

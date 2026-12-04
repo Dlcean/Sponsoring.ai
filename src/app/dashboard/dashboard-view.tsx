@@ -79,7 +79,7 @@ export function DashboardView() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Mes dossiers</h1>
-            <p className="text-muted-foreground mt-1">Crée plusieurs versions pour adapter ton dossier à chaque marque.</p>
+            <p className="text-muted-foreground mt-1">Crée plusieurs versions pour adapter ton dossier à chaque entreprise ou marque.</p>
           </div>
           <Button asChild variant="brand" size="lg">
             <Link href="/dossiers/new">

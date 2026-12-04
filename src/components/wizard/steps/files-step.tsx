@@ -130,7 +130,7 @@ export function FilesStep() {
 
       <Section
         title={`Documents (${docs.length})`}
-        description="Bio, palmarès, CV sportif, résultats, captures de stats, témoignages… L'IA en extrait le contenu."
+        description="Bio, palmarès, CV sportif, résultats, captures de stats, témoignages… On en garde le meilleur pour ton dossier."
       >
         {docs.length === 0 ? (
           <p className="text-muted-foreground text-sm">Aucun document pour l&apos;instant.</p>
@@ -157,11 +157,11 @@ export function FilesStep() {
 
       <Section
         title="Pas de document sous la main ?"
-        description="Colle ou tape ici ton palmarès, tes meilleurs résultats ou quelques mots sur toi. Même en vrac, l'IA s'occupe de la mise en forme."
+        description="Colle ou tape ici ton palmarès, tes meilleurs résultats ou quelques mots sur toi. Même en vrac : on s'occupe de la mise en forme."
       >
         <Textarea
           rows={6}
-          placeholder={"2025 : 3e Championnats de France de trail long\n2024 : Vainqueur Trail des Aravis (55 km)\nJe cours depuis 8 ans, coach en parallèle…"}
+          placeholder={"2025 : 3e Championnats de Suisse de trail long\n2024 : Vainqueur d’un trail de 55 km en Valais\nJe cours depuis 8 ans, coach en parallèle…"}
           value={dossier.data.notes}
           onChange={(e) => updateData((d) => ({ ...d, notes: e.target.value }))}
         />

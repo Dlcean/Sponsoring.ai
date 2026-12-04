@@ -61,7 +61,7 @@ export function ProfileStep() {
             <Input
               id="firstName"
               autoComplete="given-name"
-              placeholder="Léa"
+              placeholder="Arnaud"
               value={profile.firstName}
               aria-invalid={!!err("profile.firstName")}
               onChange={(e) => set("firstName", e.target.value)}
@@ -71,7 +71,7 @@ export function ProfileStep() {
             <Input
               id="lastName"
               autoComplete="family-name"
-              placeholder="Martin"
+              placeholder="Perraudin"
               value={profile.lastName}
               aria-invalid={!!err("profile.lastName")}
               onChange={(e) => set("lastName", e.target.value)}
@@ -90,7 +90,7 @@ export function ProfileStep() {
             />
           </Field>
           <Field label="Ville / région" htmlFor="city" optional>
-            <Input id="city" placeholder="Annecy" value={profile.city} onChange={(e) => set("city", e.target.value)} />
+            <Input id="city" placeholder="Lausanne" value={profile.city} onChange={(e) => set("city", e.target.value)} />
           </Field>
         </div>
       </Section>
@@ -159,7 +159,7 @@ export function ProfileStep() {
             <Textarea
               id="goal"
               rows={2}
-              placeholder="Me qualifier pour les championnats de France et entrer en équipe nationale."
+              placeholder="Me qualifier pour les championnats de Suisse et entrer dans le cadre national."
               value={profile.seasonGoal}
               onChange={(e) => set("seasonGoal", e.target.value)}
             />
