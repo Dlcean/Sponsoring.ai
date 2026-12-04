@@ -128,7 +128,7 @@ export function DashboardView() {
                       </div>
                       <p className="text-muted-foreground mt-3 text-xs">
                         Étape {d.currentStep + 1}/{WIZARD_STEPS.length} · {WIZARD_STEPS[d.currentStep]?.label} · modifié le{" "}
-                        {new Date(d.updatedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                        {new Date(d.updatedAt).toLocaleDateString("fr-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                       </p>
                       <div className="mt-4 flex gap-2">
                         <Button asChild size="sm">

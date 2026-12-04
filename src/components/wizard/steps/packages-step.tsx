@@ -17,7 +17,9 @@ const NEW_NAMES = ["Partenaire", "Premium", "Diamant", "Officiel", "Titre"];
 
 export function PackagesStep() {
   const { dossier, updateData, errors, showErrors } = useWizard();
-  const { packages, currency } = dossier.data;
+  const { packages } = dossier.data;
+  // Public suisse : tous les montants sont en CHF
+  const currency = "CHF";
 
   const setPackages = (fn: (p: SponsorPackage[]) => SponsorPackage[]) =>
     updateData((d) => ({ ...d, packages: fn(d.packages) }));
@@ -27,24 +29,7 @@ export function PackagesStep() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Devise</span>
-          <Select
-            value={currency}
-            onValueChange={(v) => updateData((d) => ({ ...d, currency: v as typeof currency }))}
-          >
-            <SelectTrigger className="h-8 w-24" aria-label="Devise">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {(["CHF", "EUR", "USD", "CAD"] as const).map((c) => (
-                <SelectItem key={c} value={c}>
-                  {c}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <p className="text-muted-foreground text-sm">Montants en francs suisses (CHF).</p>
         <Button
           variant="ghost"
           size="sm"
