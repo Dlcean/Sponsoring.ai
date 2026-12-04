@@ -1,9 +1,12 @@
-# Sponso · Dossiers de sponsoring pour athlètes
+# sponsoring.ai · Dossiers de sponsoring pour athlètes
 
 Application web qui guide un athlète de A à Z pour générer un dossier de sponsoring professionnel (PDF + deck de slides) : profil, upload de photos/documents, packages, génération des textes par IA, export.
 
 > **État actuel (v0.1)** : structure du projet, configuration Supabase, authentification, espace « Mes dossiers » avec versions, wizard complet en 5 étapes avec sauvegarde automatique, upload sécurisé vers Supabase Storage, 5 templates de personnalité avec aperçu en direct.
 > **À venir** : génération des textes par Claude, exports PDF (@react-pdf/renderer) et PPTX (pptxgenjs), éditeur de textes générés.
+
+> 📘 **Guide pas à pas (GitHub → Supabase → Vercel)** : [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md)
+> 🧱 **Architecture et modèle de données** : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
 ## Stack
 
@@ -30,7 +33,7 @@ Ouvre http://localhost:3000. Sans variables Supabase, l'app tourne en **mode dé
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API → Project URL | oui |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → anon / publishable key | oui (protégée par RLS) |
-| `NEXT_PUBLIC_APP_NAME` | Nom affiché (facultatif) | oui |
+| `NEXT_PUBLIC_APP_NAME` | Nom affiché (facultatif, défaut `sponsoring.ai`) | oui |
 | `ANTHROPIC_API_KEY` | console.anthropic.com (prochaine étape) | **non** |
 | `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API (prochaine étape) | **non** |
 
@@ -92,6 +95,8 @@ supabase/migrations/0001_init.sql
 - **Prix par défaut** recalés selon le niveau (amateur ×0,4, semi-pro ×1, pro ×3) tant que l'athlète n'a pas modifié les montants.
 
 ## Déploiement Vercel
+
+Résumé (détails dans [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md)) :
 
 1. Importe le dépôt sur Vercel (framework détecté automatiquement).
 2. Ajoute les variables d'environnement ci-dessus.

@@ -263,7 +263,7 @@ class SupabaseRepository implements DossierRepository {
 // Mode démo (localStorage)
 // ---------------------------------------------------------------------------
 
-const LS_KEY = "sponso:demo-dossiers";
+const LS_KEY = "sponsoring-ai:demo-dossiers";
 /** Fichiers en mémoire pour la session (les blobs ne survivent pas au rechargement) */
 const memoryFiles = new Map<string, DossierFile>();
 

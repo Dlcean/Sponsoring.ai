@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Sponso · Ton dossier de sponsoring en 10 minutes",
-    template: "%s · Sponso",
+    default: "sponsoring.ai · Ton dossier de sponsoring en 10 minutes",
+    template: "%s · sponsoring.ai",
   },
   description:
     "Génère un dossier de sponsoring professionnel (PDF + slides) à partir de tes photos et de ton palmarès, guidé de A à Z.",
