@@ -192,7 +192,7 @@ export default function RessourcesPage() {
         {/* Pourquoi */}
         <Section id="pourquoi" kicker="01" title="Pourquoi un dossier de sponsoring change tout">
           <p className="max-w-2xl text-lg leading-relaxed text-neutral-600">
-            Prenons Sophie Piasenta, traileuse à Lausanne. Si elle écrit « je cherche des sponsors, pouvez-vous
+            Prenons Sophie Piasenta (exemple), traileuse à Lausanne. Si elle écrit « je cherche des sponsors, pouvez-vous
             m&apos;aider ? », elle obtient au mieux une réponse polie. Si elle arrive avec un dossier qui montre
             ses résultats, son public et trois offres claires, elle donne à l&apos;entreprise une vraie raison de
             dire oui. Ses résultats sont les mêmes. Sa façon de se présenter, non.
@@ -308,16 +308,17 @@ export default function RessourcesPage() {
         {/* Exemple d'e-mail */}
         <Section id="exemple" kicker="05" title="Un exemple de premier message">
           <p className="max-w-2xl text-lg leading-relaxed text-neutral-600">
-            Arnaud Perraudin, skieur alpin, écrit à une menuiserie de sa commune. Court, personnel, et avec une
+            Arnaud Perraudin (exemple), skieur alpin, écrit à une menuiserie de sa commune. Court, personnel, et avec une
             proposition claire. Inspire-toi de la structure, pas des mots exacts.
           </p>
           <figure className="mt-10 max-w-3xl overflow-hidden rounded-xl border border-neutral-200 shadow-sm">
             <div className="flex items-center gap-3 border-b border-neutral-200 bg-neutral-50 px-5 py-3 text-sm text-neutral-600">
-              <Mail className="size-4" />
+              <Mail className="size-4 shrink-0" />
               <span>
                 <span className="font-medium text-neutral-900">Objet :</span> Skieur de la commune, une saison à
                 partager avec la Menuiserie Hummler ?
               </span>
+              <span className="text-brand ml-auto shrink-0 text-xs font-semibold">(exemple)</span>
             </div>
             <div className="space-y-4 p-5 leading-relaxed text-neutral-800 sm:p-8">
               <p>Bonjour Monsieur Hummler,</p>
